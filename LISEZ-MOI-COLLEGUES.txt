@@ -1,0 +1,25 @@
+Hlèmi - projeter l'écran d'un téléphone Android sur le PC (formations)
+=====================================================================
+
+INSTALLATION
+  1. Décompresser le zip (par ex. sur le Bureau). Ne pas lancer depuis l'intérieur du zip.
+  2. Double-cliquer sur Hlemi.exe.
+     Si Windows affiche « Windows a protégé votre ordinateur » : « Informations complémentaires » > « Exécuter quand même ».
+  Aucune installation de Python n'est nécessaire : scrcpy et adb sont inclus.
+
+PRÉPARER LE TÉLÉPHONE (une seule fois)
+  1. Paramètres > À propos du téléphone > appuyer 7 fois sur « Numéro de build ».
+  2. Options pour les développeurs > activer « Débogage USB ».
+  3. Brancher le câble (un câble qui transfère des fichiers, pas « charge seule »).
+  4. Sur le téléphone : accepter « Autoriser le débogage USB ? » et cocher « Toujours autoriser ».
+  Xiaomi/Redmi/POCO : activer aussi « Débogage USB (paramètres de sécurité) ».
+
+PROJETER
+  - Sélectionner le téléphone dans la liste > « Projeter ».
+  - Wi-Fi : téléphone branché > « Passer en Wi-Fi » > débrancher le câble.
+    Le PC et le téléphone doivent être sur le même réseau (éviter les Wi-Fi « invités »).
+  - Quitter le plein écran : Alt+F.
+
+EN CAS DE PROBLÈME
+  Cliquer sur « Diagnostic » : il indique la cause probable.
+  Envoyer au référent : marque/modèle du téléphone + contenu du « Journal » (copier-coller).

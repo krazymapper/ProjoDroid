@@ -1,0 +1,1 @@
+Placez ici le dossier scrcpy décompressé (ex. scrcpy-win64-vX.Y.Z/) : Hlèmi y trouvera scrcpy et adb.
