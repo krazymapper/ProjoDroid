@@ -7,6 +7,8 @@ Hlèmi est une interface graphique au-dessus de [scrcpy](https://github.com/Geny
 
 [![Tests](https://github.com/krazymapper/ProjoDroid/actions/workflows/tests.yml/badge.svg)](https://github.com/krazymapper/ProjoDroid/actions/workflows/tests.yml)
 
+> 📋 **Reprise du projet** : lire [`RELAIS.md`](RELAIS.md) (état, validations, décisions, prochaines actions).
+
 ## Fonctions
 
 - Détection automatique des téléphones branchés en USB ou en Wi-Fi (actualisation toutes les 3 s).
