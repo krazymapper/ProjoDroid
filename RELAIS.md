@@ -104,9 +104,12 @@ python lancer.py
 | PyInstaller en **mode dossier** | Démarrage rapide, moins de faux positifs antivirus | `--onefile` |
 | Nom affiché **Hlèmi**, identifiants techniques **Hlemi** (sans accent) | Les accents cassent régulièrement chemins, zip, PowerShell et antivirus | Accent partout |
 | Mises à jour de scrcpy dans `%LOCALAPPDATA%` | Le dossier de l'exe peut être en lecture seule | Écrire à côté de l'exe |
-| **2026-12-04 — Collègues sans débogage : option B « ScreenStream » retenue** | Voir §6.1 | Miracast (compatibilité aléatoire selon les marques), application maison (coût) |
+| **2026-12-04 — Collègues sans débogage : option B « ScreenStream » retenue, comme piste séparée** | Voir §6.1 | Miracast (compatibilité aléatoire selon les marques), application maison (coût), intégration dans Hlèmi (refusée, §6.1) |
 
-### 6.1 Décision ScreenStream (projection sans débogage)
+### 6.1 Décision ScreenStream (projection sans débogage) — piste séparée
+
+> **Règle fixée par Dédié (2026-12-04)** : ScreenStream est une piste **à part**. **Hlèmi 0.7.0 n'est pas modifié** pour l'accueillir : ni onglet, ni code, ni dépendance. Les deux solutions vivent côte à côte, chacune avec sa documentation.
+
 
 - **Contexte** : Hlèmi exige le débogage USB, une limite d'ADB qu'on ne peut pas contourner. Certains collègues ne pourront pas ou ne voudront pas l'activer.
 - **Choix** : l'application libre **ScreenStream** sur le téléphone, en **mode local (MJPEG)**. Elle embarque un serveur HTTP et fonctionne sans Internet sur le réseau local ; on ouvre l'adresse affichée dans un navigateur (PC relié au projecteur ou à la TV, ou navigateur de la TV).
@@ -115,9 +118,10 @@ python lancer.py
   - **pas de son** en MJPEG ;
   - pas conçue pour la vidéo HD ;
   - pas de contrôle depuis le PC.
-- **Conséquence** : deux parcours coexistent.
-  - **Formateur** : Hlèmi (son, contrôle, enregistrement), débogage activé.
-  - **Collègue ou participant** : ScreenStream vers un navigateur, sans débogage.
+- **Conséquence** : deux parcours **indépendants**.
+  - **Formateur** : Hlèmi (son, contrôle, enregistrement), débogage activé. Rien ne change.
+  - **Collègue ou participant** : ScreenStream vers un navigateur, sans débogage, avec sa propre fiche, hors de l'application Hlèmi.
+- **Où vit la piste ScreenStream** : à décider (dépôt séparé, ou simple fiche hors de ce dépôt). Elle ne doit pas entrer dans `hlemi/`, `construire_exe.*` ni dans l'exe.
 - **Non validé** : aucun essai réel de ScreenStream n'a encore été fait (Tecno CI6, réseau sans Internet, navigateur de TV).
 - **Question ouverte** : refus du débogage par complexité (un guide suffit) ou par règle de sécurité (Hlèmi exclu pour ces téléphones) ?
 
@@ -132,16 +136,21 @@ python lancer.py
 
 ## 8. Prochaines actions (priorisées)
 
+### Hlèmi (ce dépôt)
 | # | Action | Type | Effort |
 |---|---|---|---|
-| B1 | **Point d'accès** : « Passer en Wi-Fi » ne lit que `wlan0` ; en point d'accès, l'interface s'appelle souvent autrement (ap0, swlan0, wlan1) → lister toutes les interfaces | Correctif | Faible |
+| B1 | **Point d'accès** : « Passer en Wi-Fi » ne lit que `wlan0` ; en point d'accès, l'interface s'appelle souvent autrement (ap0, swlan0, wlan1) → lister toutes les interfaces. *Prévu pour une version ultérieure : ne touche pas à la 0.7.0 déjà diffusée.* | Correctif | Faible |
 | T1 | Tester l'exe sur un PC **sans Python**, y compris « Mettre à jour scrcpy » | Test | Faible |
 | T2 | Tester le **paysage forcé** sur le Tecno CI6 | Test | Faible |
 | T3 | Test chez les collègues : autres marques, réseau d'une vraie salle ; collecter version, modèle, diagnostic, journal | Test | Moyen |
-| S1 | **ScreenStream** : essai réel (Tecno, routeur sans Internet, navigateur PC et TV) | Test | Faible |
+| D1 | Rappeler aux formateurs de désactiver le débogage après la formation (guide) | Sécurité | Faible |
+
+### Piste ScreenStream (séparée, hors de Hlèmi)
+| # | Action | Type | Effort |
+|---|---|---|---|
+| S0 | Décider où vit la piste (dépôt séparé ou fiche indépendante) | Décision | — |
+| S1 | Essai réel : Tecno CI6, routeur sans Internet, navigateur PC et TV | Test | Faible |
 | S2 | Fiche « Projeter sans débogage / sans Internet » pour les collègues | Doc | Faible |
-| S3 | Onglet « Sans débogage » dans Hlèmi : guide ScreenStream, Miracast en secours | Fonction | Moyen |
-| D1 | Désactiver le débogage après la formation (rappel dans Hlèmi ou dans le guide) | Sécurité | Faible |
 
 ## 9. Pièges connus
 
@@ -158,6 +167,6 @@ python lancer.py
 
 | Date | Résumé | Suite |
 |---|---|---|
-| 2026-12-03/04 | De zéro à la 0.7.0 : validation USB/Wi-Fi sur Tecno CI6, exe, logo, dépôt + CI ; décision ScreenStream pour les collègues sans débogage | B1, T1, T2, S1 |
+| 2026-12-03/04 | De zéro à la 0.7.0 : validation USB/Wi-Fi sur Tecno CI6, exe, logo, dépôt + CI ; décision ScreenStream pour les collègues sans débogage, **comme piste séparée qui ne touche pas à Hlèmi** | T1, T2, S0, S1 |
 
 *Règle de mise à jour : à chaque fin de session, ajouter une ligne au §10, mettre à jour les §2, §7 et §8, puis committer `docs: mise à jour du relais`.*
